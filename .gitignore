@@ -1,0 +1,76 @@
+# Our shellscripts have endings. ELF or Mach-O executables normally not
+*
+!*/
+!*.*
+
+# Tempfiles
+*~
+# Emacs lockfiles
+.#*
+# Merge files created by git
+*.orig
+# Reject files created by patch
+*.rej
+# vim swapfiles
+.*.sw?
+.sw?
+# macOS specific
+.DS_Store
+# If someone uses it at the bootstrapping path
+/*/CMakeUserPresets.json
+# Build directories
+**/build*/
+# JetBrains IDEs
+**/.idea/
+*.iml
+*.irw
+# Assistants (I hope no contributor has one this folders!)
+.agents/
+/CLAUDE.md
+/instructions.md
+.claude/
+/GEMINI.md
+.gemini/
+AGENTS.md
+.codex/
+# Cursor
+.cursor
+.cursorignore
+.cursorindexingignore
+# Bootstrap path
+**/cmake-build*/
+# Others
+.vscode/
+.vs
+# zed config files
+.zed
+# pythonenv for github Codespaces (I know, we don't have Python)
+pythonenv*
+# clangd index
+*.cache
+**/.cache/
+# Plugin systems from IDEs
+**/.intellijPlatform/
+**/.gradle/
+**/node_modules/
+**/.out/
+**/out/
+*.vsix
+**/.vs/
+**/obj/
+**/bin/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# We don't want that:
+*.py
+*.pyi
+*.pyc
+*.ps1
+*.exe
+*.dylib
+*.so
+*.a
+*.lib

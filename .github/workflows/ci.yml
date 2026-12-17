@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest ]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install RCM (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          curl -fsSL -o /tmp/RCM-linux.tar.gz https://github.com/REX-ME/REX-ME-CMake-Helpers/releases/download/v1.2.1/RCM-linux.tar.gz
+          tar -xzf /tmp/RCM-linux.tar.gz -C /tmp
+          chmod +x /tmp/RCM_All_Setup.sh
+          /tmp/RCM_All_Setup.sh --silent
+
+      - name: Install RCM (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/REX-ME/REX-ME-CMake-Helpers/releases/download/v1.2.1/RCM-windows.zip" -OutFile "$env:TEMP\RCM-windows.zip"
+          Expand-Archive -Path "$env:TEMP\RCM-windows.zip" -DestinationPath "$env:TEMP\RCM" -Force
+          Start-Process -FilePath "$env:TEMP\RCM\RCM_All_Setup.exe" -ArgumentList "--silent" -Wait
+
+      - name: Configure
+        run: cmake -S . -B build -DBUILD_TESTING=ON
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
