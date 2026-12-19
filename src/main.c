@@ -5,16 +5,27 @@
 #include <stdio.h>
 #include <string.h>
 
-#ifdef WIN32_LEAN_AND_MEAN
+static const char* const optHelp[] = {"--help", "-h", "/help", NULL};
+static const char* const optVersion[] = {"--version", "-v", "/version", NULL};
+static const char* const optInfo[] = {"--info", "/info", NULL};
+static const char* const optNoPrompt[] = {"--no-prompt", "-n", "/n", "/noPrompt", NULL};
 
-#endif
+static int isOpt(const char* arg, const char* const* names) {
+    for (; *names; ++names) {
+        if (strcmp(arg, *names) == 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 static void printUsage(FILE* stream) {
     fprintf(stream,
             "Usage:\n"
-            "  lift <command> [args...]\n"
-            "  lift --version\n"
-            "  lift --info\n"
-            "  lift --help\n");
+            "  lift [-n|--no-prompt|/n|/noPrompt] <command> [args...]\n"
+            "  lift --version | -v | /version\n"
+            "  lift --info | /info\n"
+            "  lift --help | -h | /help\n");
 }
 
 static void printVersion(void) {
@@ -45,26 +56,38 @@ int main(int argc, char** argv) {
         return 1;
     }
 
-    if (strcmp(argv[1], "--help") == 0 || strcmp(argv[1], "-h") == 0) {
+    if (isOpt(argv[1], optHelp)) {
         printUsage(stdout);
         return 0;
     }
 
-    if (strcmp(argv[1], "--version") == 0 || strcmp(argv[1], "-v") == 0) {
+    if (isOpt(argv[1], optVersion)) {
         printVersion();
         return 0;
     }
 
-    if (strcmp(argv[1], "--info") == 0) {
+    if (isOpt(argv[1], optInfo)) {
         printInfo();
         return 0;
     }
 
+    int argi = 1;
+    int noPrompt = 0;
+    if (isOpt(argv[1], optNoPrompt)) {
+        noPrompt = 1;
+        argi = 2;
+    }
+    if (argi >= argc) {
+        fprintf(stderr, "lift: missing command operand\n");
+        printUsage(stderr);
+        return 1;
+    }
+
     LiftOptions options;
-    options.program = argv[1];
-    options.args = (const char* const*)(argv + 2);
-    options.argCount = argc - 2;
-    options.noPrompt = 0;
+    options.program = argv[argi];
+    options.args = (const char* const*)(argv + argi + 1);
+    options.argCount = argc - argi - 1;
+    options.noPrompt = noPrompt;
 
     int exitCode = 0;
     int err = liftRun(&options, &exitCode);

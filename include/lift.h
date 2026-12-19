@@ -12,7 +12,7 @@ typedef struct LiftOptions {
     const char* program;
     const char* const* args;
     int argCount;
-    int noPrompt;
+    int noPrompt; // not working on windows
 } LiftOptions;
 
 LIFT_API int liftIsElevated(void);
