@@ -2,7 +2,7 @@
 #ifndef LIFT_H
 #define LIFT_H
 
-#include "export.h"
+#include "_lift_export.h"
 
 #ifdef __cplusplus
 extern "C" {
