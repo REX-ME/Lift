@@ -19,9 +19,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install RCM (Linux)
+      - name: Install RCM and libpam0g-dev (Linux)
         if: runner.os == 'Linux'
         run: |
+          sudo apt-get update
+          sudo apt-get install -y libpam0g-dev
           curl -fsSL -o /tmp/RCM-linux.tar.gz https://github.com/REX-ME/REX-ME-CMake-Helpers/releases/download/v1.2.1/RCM-linux.tar.gz
           tar -xzf /tmp/RCM-linux.tar.gz -C /tmp
           chmod +x /tmp/RCM_All_Setup.sh
