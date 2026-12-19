@@ -38,7 +38,7 @@ jobs:
           Start-Process -FilePath "$env:TEMP\RCM\RCM_All_Setup.exe" -ArgumentList "--silent" -Wait
 
       - name: Configure
-        run: cmake -S . -B build -DBUILD_TESTING=ON
+        run: cmake -S . -B build -D_LIFT_BUILD_TESTING=ON
 
       - name: Build
         run: cmake --build build --config Release
