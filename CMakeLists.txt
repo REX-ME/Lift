@@ -39,7 +39,7 @@ endif()
 
 add_subdirectory(src)
 
-option(_LIFT_BUILD_TESTING "Build tests" ON)
+option(_LIFT_BUILD_TESTING "Build tests" OFF)
 if(_LIFT_BUILD_TESTING)
     include(CTest)
     add_subdirectory(tests)
