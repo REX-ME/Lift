@@ -336,7 +336,7 @@ static void sanitizeProcess(void) {
     umask(022);
 }
 
-static int isExecutable(const char* path) {
+static bool isExecutable(const char* path) {
     struct stat st;
     return stat(path, &st) == 0 && S_ISREG(st.st_mode) && euidaccess(path, X_OK) == 0;
 }
@@ -366,14 +366,14 @@ static char* resolveProgram(const char* program) {
     return result;
 }
 
-static int isKeptEnv(const char* entry) {
+static bool isKeptEnv(const char* entry) {
     static const char* const keep[] = {"TERM=", "LANG=", "LC_", "DISPLAY=", "COLORTERM="};
     for (size_t i = 0; i < sizeof(keep) / sizeof(keep[0]); ++i) {
         if (strncmp(entry, keep[i], strlen(keep[i])) == 0) {
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 static char** buildEnv(void) {
@@ -398,8 +398,8 @@ static char** buildEnv(void) {
     return envp;
 }
 
-int liftIsElevated(void) {
-    return geteuid() == 0 ? 1 : 0;
+bool liftIsElevated(void) {
+    return geteuid() == 0 ? true : false;
 }
 
 int liftRunRelay(int argc, char** argv) {

@@ -4,6 +4,8 @@
 
 #include "_lift_export.h"
 
+#include <stdbool.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif // __cplusplus
@@ -15,7 +17,7 @@ typedef struct LiftOptions {
     int noPrompt; // not working on windows
 } LiftOptions;
 
-LIFT_API int liftIsElevated(void);
+LIFT_API bool liftIsElevated(void);
 LIFT_API int liftRun(const LiftOptions* options, int* outExitCode);
 LIFT_API int liftRunRelay(int argc, char** argv);
 

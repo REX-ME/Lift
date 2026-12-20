@@ -48,7 +48,7 @@ static int winErrToErrno(DWORD winErr) {
     }
 }
 
-int liftIsElevated(void) {
+bool liftIsElevated(void) {
     BOOL isAdmin = FALSE;
     SID_IDENTIFIER_AUTHORITY ntAuth = SECURITY_NT_AUTHORITY;
     PSID adminGroup = NULL;
@@ -58,7 +58,7 @@ int liftIsElevated(void) {
         CheckTokenMembership(NULL, adminGroup, &isAdmin);
         FreeSid(adminGroup);
     }
-    return isAdmin ? 1 : 0;
+    return isAdmin ? true : false;
 }
 
 static int runDirectProcess(const wchar_t* wideCmdLine, const wchar_t* wideCwd, HANDLE hIn, HANDLE hOut, HANDLE hErr,
@@ -98,7 +98,7 @@ static int runDirectProcess(const wchar_t* wideCmdLine, const wchar_t* wideCwd, 
     return 0;
 }
 
-static int isAbsoluteUtf8(const char* p) {
+static bool isAbsoluteUtf8(const char* p) {
     return (((p[0] >= 'A' && p[0] <= 'Z') || (p[0] >= 'a' && p[0] <= 'z')) && p[1] == ':') || (p[0] == '\\' && p[1] == '\\');
 }
 
@@ -327,7 +327,7 @@ static wchar_t* fullPathAlloc(const wchar_t* path) {
     return buf;
 }
 
-static int isFile(const wchar_t* path) {
+static bool isFile(const wchar_t* path) {
     DWORD attr = GetFileAttributesW(path);
     return attr != INVALID_FILE_ATTRIBUTES && !(attr & FILE_ATTRIBUTE_DIRECTORY);
 }

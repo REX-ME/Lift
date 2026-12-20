@@ -10,13 +10,13 @@ static const char* const optVersion[] = {"--version", "-v", "/version", NULL};
 static const char* const optInfo[] = {"--info", "/info", NULL};
 static const char* const optNoPrompt[] = {"--no-prompt", "-n", "/n", "/noPrompt", NULL};
 
-static int isOpt(const char* arg, const char* const* names) {
+static bool isOpt(const char* arg, const char* const* names) {
     for (; *names; ++names) {
         if (strcmp(arg, *names) == 0) {
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 static void printUsage(FILE* stream) {
