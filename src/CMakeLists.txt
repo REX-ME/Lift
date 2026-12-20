@@ -4,7 +4,7 @@ rcmConfigureObject(liftObj
         $<$<PLATFORM_ID:Windows>:liftWin32.c>
         $<$<NOT:$<PLATFORM_ID:Windows>>:liftPosix.c>
     PROFILE liftProf
-    INCLUDE "${CMAKE_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}"
+    INCLUDE "${PROJECT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}"
     DEFINE _RCM_SHARED_
     LIFT_EXPORTS
 )
@@ -14,7 +14,7 @@ rcmAddLibrary(liftLib
     DEFINE_LINKAGE
     ALIAS lift::lib
     SOURCES $<TARGET_OBJECTS:liftObj>
-    PUBLIC_INCLUDE "${CMAKE_SOURCE_DIR}/include"
+    PUBLIC_INCLUDE "${PROJECT_SOURCE_DIR}/include"
     LINK
         $<$<PLATFORM_ID:Windows>:shell32 advapi32 bcrypt>
         $<$<NOT:$<PLATFORM_ID:Windows>>:pam>
@@ -39,4 +39,4 @@ install(TARGETS liftLib lift
     LIBRARY DESTINATION lib
     ARCHIVE DESTINATION lib
 )
-install(DIRECTORY "${CMAKE_SOURCE_DIR}/include/" DESTINATION include/lift)
+install(DIRECTORY "${PROJECT_SOURCE_DIR}/include/" DESTINATION include/lift)
